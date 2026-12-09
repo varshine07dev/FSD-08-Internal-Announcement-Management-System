@@ -15,6 +15,38 @@ const registerUser = async (req, res) => {
             });
         }
 
+        // Check name length
+        if (name.trim().length < 3) {
+            return res.status(400).json({
+                message: "Name must contain at least 3 characters"
+            });
+        }
+
+        // Check email format
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            return res.status(400).json({
+                message: "Please enter a valid email address"
+            });
+        }
+
+        // Check password length
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must contain at least 8 characters"
+            });
+        }
+
+        // Check password strength
+        const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+        if (!passwordPattern.test(password)) {
+            return res.status(400).json({
+                message: "Password must contain uppercase, lowercase, number and special character"
+            });
+        }
+
         // Check if user already exists
         const existingUser = await User.findOne({ email });
 
@@ -77,6 +109,7 @@ const loginUser = async (req, res) => {
             });
         }
 
+        
         // Generate JWT token
         const token = jwt.sign(
             {
