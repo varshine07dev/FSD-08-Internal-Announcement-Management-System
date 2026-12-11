@@ -5,7 +5,8 @@ const router = express.Router();
 
 const {
     registerUser,
-    loginUser
+    loginUser,
+    getEmployees
 } = require("../controllers/authController");
 
 const {
@@ -38,4 +39,13 @@ router.get("/admin-test", protect, authorizeRoles("ADMIN"), (req, res) => {
     });
 });
 
+
 module.exports = router;
+
+router.get(
+    "/employees",
+    protect,
+    authorizeRoles("ADMIN"),
+    getEmployees
+);
+

@@ -90,7 +90,7 @@ const updateAnnouncement = async (req, res) => {
         }
 
         // Get the updated details
-        const { title, description, expiryDate } = req.body;
+        const { title, description, expiryDate, isPublished } = req.body;
 
         if (expiryDate) {
             const selectedDate = new Date(expiryDate);
@@ -111,6 +111,10 @@ const updateAnnouncement = async (req, res) => {
 
         if (description) {
             announcement.description = description;
+        }
+
+        if (typeof isPublished === "boolean") {
+            announcement.isPublished = isPublished;
         }
 
         // Save the updated announcement
@@ -162,10 +166,32 @@ const deleteAnnouncement = async (req, res) => {
 };
 
 
+
+
+const getAllAnnouncements = async (req, res) => {
+    try {
+        const announcements = await Announcement.find()
+            .populate("createdBy", "name email")
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            message: "All announcements fetched successfully",
+            announcements
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Error fetching announcements",
+            error: error.message
+        });
+    }
+};
+
 // Export the function
 module.exports = {
     createAnnouncement,
     getAnnouncements,
+    getAllAnnouncements,
     updateAnnouncement,
     deleteAnnouncement
 };

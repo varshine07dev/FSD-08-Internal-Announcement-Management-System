@@ -13,6 +13,7 @@ const {
 const {
     createAnnouncement,
     getAnnouncements,
+    getAllAnnouncements,
     updateAnnouncement,
     deleteAnnouncement
 } = require("../controllers/announcementController");
@@ -32,7 +33,7 @@ router.get(
     authorizeRoles("EMPLOYEE"),
     getAnnouncements
 );
-
+router.get("/admin/all", protect, authorizeRoles("ADMIN"), getAllAnnouncements);
 // Admin can update announcements
 router.put(
     "/:id",

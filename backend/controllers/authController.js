@@ -141,7 +141,28 @@ const loginUser = async (req, res) => {
 };
 
 
+
+const getEmployees = async (req, res) => {
+    try {
+        const employees = await User.find({ role: "EMPLOYEE" })
+            .select("-password")
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            message: "Employees fetched successfully",
+            employees
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Error fetching employees",
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    getEmployees
 };
