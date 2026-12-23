@@ -1,19 +1,21 @@
 # AAnnounceHub – Internal Announcement Management System
 
-## 1. Project Overview
+AAnnounceHub is a full-stack web application designed to simplify communication within an organization. It allows administrators to create, manage, publish, and hide announcements, while employees can view announcements that are published and have not expired.
 
-AAnnounceHub is a web-based Internal Announcement Management System developed using the MERN stack. It helps organizations and institutions manage announcements efficiently by providing separate functionalities for administrators and employees.
+## Live Demo
 
-Administrators can create, edit, delete, publish, and hide announcements. Employees can log in and view announcements that are published and have not expired.
+- **Frontend:** https://fsd-08-internal-announcement-manage.vercel.app/
+- **Backend API:** https://fsd-08-internal-announcement-management.onrender.com
+- **GitHub Repository:** https://github.com/varshine07dev/FSD-08-Internal-Announcement-Management-System
 
-## 2. Technologies Used
+## Technologies Used
 
 **Frontend**
 - React.js
-- HTML5
-- CSS3
-- JavaScript
 - Vite
+- JavaScript
+- HTML
+- CSS
 
 **Backend**
 - Node.js
@@ -23,14 +25,21 @@ Administrators can create, edit, delete, publish, and hide announcements. Employ
 - JSON Web Token (JWT)
 - bcryptjs
 
-## 3. Main Features
+**Deployment**
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+- Version Control: Git and GitHub
 
-### Administrator
+## Features
+
+### Admin
 - Secure admin login.
 - Create new announcements.
 - Edit existing announcements.
 - Delete announcements.
-- Publish or hide announcements.
+- Publish and hide announcements.
+- Set announcement expiry dates.
 - View and manage all announcements.
 - View registered employees.
 
@@ -38,83 +47,71 @@ Administrators can create, edit, delete, publish, and hide announcements. Employ
 - Employee registration and login.
 - Secure authentication.
 - View published announcements.
-- View announcement descriptions and expiry dates.
-- Automatically exclude hidden and expired announcements.
+- View only announcements that have not expired.
+- Access the employee dashboard.
 
-## 4. User Roles
+### Security
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Role-based access control.
+- Protected API routes for authorized users.
 
-| Role | Permissions |
-|---|---|
-| Admin | Manage announcements and view employees |
-| Employee | View active published announcements |
-
-## 5. Project Structure
+## Project Structure
 
 ```text
 FSD-08-Internal-Announcement-Management-System/
 │
 ├── backend/
+│   ├── config/
 │   ├── controllers/
+│   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── middleware/
 │   ├── server.js
-│   └── .env
+│   └── package.json
 │
 ├── frontend/
 │   ├── public/
 │   ├── src/
 │   │   ├── App.jsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── package.json
-│   └── index.html
+│   │   └── ...
+│   ├── index.html
+│   └── package.json
 │
 ├── .gitignore
 └── README.md
 ```
 
-## 6. Installation and Setup
+## Installation and Setup
 
-### Prerequisites
-- Node.js and npm
-- MongoDB Atlas account
-- Git
-
-### Step 1: Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/varshine07dev/FSD-08-Internal-Announcement-Management-System.git
+```
+
+```bash
 cd FSD-08-Internal-Announcement-Management-System
 ```
 
-### Step 2: Configure the backend
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-```
+Create a `.env` file inside the backend folder and configure your MongoDB connection string and JWT secret using the environment variable names expected by the backend code.
 
 Start the backend:
 
 ```bash
-node server.js
+npm start
 ```
 
-Backend runs at:
+The backend runs on port 5000 locally.
 
-`http://localhost:5000`
-
-### Step 3: Configure the frontend
+### 3. Frontend Setup
 
 Open another terminal:
 
@@ -124,59 +121,52 @@ npm install
 npm run dev
 ```
 
-Open the local frontend URL displayed in the terminal, usually:
+The Vite development server will provide a local URL to access the frontend.
 
-`http://localhost:5173`
+## API Endpoints
 
-## 7. API Endpoints
-
-### Authentication
+### Authentication – `/api/auth`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Register an employee |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/auth/profile` | Get logged-in user profile |
-| GET | `/api/auth/admin-test` | Test admin access |
-| GET | `/api/auth/employees` | Get employee list |
+| POST | `/register` | Register an employee |
+| POST | `/login` | Login |
+| GET | `/profile` | Get user profile |
+| GET | `/admin-test` | Test admin access |
+| GET | `/employees` | Get employee list |
 
-### Announcements
+### Announcements – `/api/announcements`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/announcements` | Create announcement |
-| GET | `/api/announcements` | Get published, non-expired announcements |
-| GET | `/api/announcements/admin/all` | Get all announcements (admin) |
-| PUT | `/api/announcements/:id` | Update announcement |
-| DELETE | `/api/announcements/:id` | Delete announcement |
+| POST | `/` | Create announcement |
+| GET | `/` | Get employee announcements |
+| GET | `/admin/all` | Get all announcements for admin |
+| PUT | `/:id` | Update announcement |
+| DELETE | `/:id` | Delete announcement |
 
-Protected endpoints require JWT authentication. Administrator-only operations require the Admin role.
+## User Roles
 
-## 8. Database
+**Admin:** Responsible for managing announcements and viewing employee information.
 
-The application uses MongoDB Atlas with Mongoose for database connectivity and data management.
+**Employee:** Can access the dashboard and view published, non-expired announcements.
 
-Main collections:
-- **Users:** Stores user information and roles.
-- **Announcements:** Stores announcement details, publication status, and expiry dates.
+## Database
 
-## 9. Security
+MongoDB Atlas is used to store application data, including user accounts and announcements.
 
-- JWT-based authentication.
-- Password hashing using bcryptjs.
-- Role-based authorization.
-- Protected backend routes.
-- Environment variables for sensitive configuration.
-- Git ignores environment files and dependency folders.
+## Deployment
 
-## 10. Repository
+The application is deployed using:
 
-GitHub: https://github.com/varshine07dev/FSD-08-Internal-Announcement-Management-System
+- **Vercel** for the React frontend.
+- **Render** for the Node.js and Express backend.
+- **MongoDB Atlas** for cloud database storage.
 
-## 11. Developed As
+The deployed frontend communicates with the backend through its production API URL.
 
-**T.I.M.E. Full Stack Development Assignment – 08**
+## Author
 
-**Project:** Internal Announcement Management System
+Developed as part of the Full Stack Development (FSD) project.
 
-**Project Name:** AAnnounceHub
+**Project Name:** AAnnounceHub – Internal Announcement Management System
