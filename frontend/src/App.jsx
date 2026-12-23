@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./App.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://fsd-08-internal-announcement-management.onrender.com/api";
 
 function App() {
   const [page, setPage] = useState("login");
